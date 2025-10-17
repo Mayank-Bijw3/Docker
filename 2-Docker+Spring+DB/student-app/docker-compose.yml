@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  # Spring Boot app
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/newdb
+      SPRING_DATASOURCE_USERNAME: testing
+      SPRING_DATASOURCE_PASSWORD: testing
+
+  # MySQL database
+  mysql:
+    image: mysql:latest       # Pulls latest MySQL from Docker Hub
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: springstudent   # Required root password
+      MYSQL_DATABASE: newdb               # Database to create
+      MYSQL_USER: newstudent              # New user
+      MYSQL_PASSWORD: newstudent          # User password
+    ports:
+      - "3307:3306"   # Map container port 3306 to host 3307
+    volumes:
+      - mysql-data:/var/lib/mysql   # Persist data
+
+# Persist MySQL data even after container stops
+volumes:
+  mysql-data:
